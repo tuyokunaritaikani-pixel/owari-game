@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>終末の荒野</title>
+<style>
+body {
+background: black;
+color: white;
+text-align: center;
+font-family: sans-serif;
+}
+button {
+margin: 8px;
+padding: 10px 20px;
+font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<h1>🌑 終末の荒野</h1>
+<p id="status"></p>
+<p id="message"></p>
+
+<button onclick="search()">探索する</button>
+<button onclick="hide()">身を隠す</button>
+<button onclick="move()">移動する</button>
+
+<script>
+let hp = 100;
+let day = 1;
+
+function update() {
+document.getElementById("status").innerHTML =
+"📅 日数: " + day + " | ❤️ 体力: " + hp;
+
+if (hp <= 0) {
+document.getElementById("message").innerHTML = "💀 あなたは力尽きた…";
+disable();
+}
+
+if (day > 10) {
+document.getElementById("message").innerHTML = "🌅 奇跡的に生き延びた！クリア！";
+disable();
+}
+}
+
+function randomDisaster() {
+let r = Math.random();
+if (r < 0.2) {
+hp -= 15;
+return "🌋 火山が噴火！ダメージ！";
+} else if (r < 0.4) {
+hp -= 10;
+return "🌎 地震発生！吹き飛ばされた！";
+} else if (r < 0.6) {
+hp -= 20;
+return "🐉 ドラゴンの炎！";
+} else if (r < 0.8) {
+hp -= 12;
+return "🧟 ゾンビに襲われた！";
+}
+return "…今日は静かだ。";
+}
+
+function search() {
+hp += 10;
+let disaster = randomDisaster();
+day++;
+document.getElementById("message").innerHTML =
+"🌿 回復アイテム発見！<br>" + disaster;
+update();
+}
+
+function hide() {
+hp += 5;
+day++;
+document.getElementById("message").innerHTML =
+"🪨 岩陰で息をひそめた。<br>" + randomDisaster();
+update();
+}
+
+function move() {
+hp -= 5;
+day++;
+document.getElementById("message").innerHTML =
+"🚶 荒野を移動した。<br>" + randomDisaster();
+update();
+}
+
+function disable() {
+let b = document.getElementsByTagName("button");
+for (let i = 0; i < b.length; i++) {
+b[i].disabled = true;
+}
+}
+
+update();
+</script>
+
+</body>
+</html>
